@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 184, 215, 0.35), transparent 34rem),
+    radial-gradient(circle at 90% 20%, rgba(205, 238, 255, 0.46), transparent 32rem),
+    #fff7e9;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.24) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 84%, transparent);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+::selection {
+  background: rgba(255, 184, 215, 0.55);
+}
+
+.glass-note,
+.special-card,
+.letter,
+.timeline-row {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0.24));
+  box-shadow: 0 24px 80px rgba(121, 82, 137, 0.16);
+  backdrop-filter: blur(22px);
+}
+
+.glass-note,
+.special-card,
+.letter {
+  border-radius: 32px;
+}
+
+.special-card {
+  min-height: 220px;
+  padding: 28px;
+}
+
+.letter {
+  position: relative;
+}
+
+.letter::before,
+.letter::after {
+  content: "✧";
+  position: absolute;
+  color: rgba(255, 151, 207, 0.82);
+  filter: drop-shadow(0 0 14px rgba(255, 151, 207, 0.65));
+}
+
+.letter::before {
+  top: 22px;
+  right: 28px;
+  font-size: 34px;
+}
+
+.letter::after {
+  bottom: 18px;
+  left: 30px;
+  font-size: 28px;
+}
+
+.timeline-row {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  border-radius: 26px;
+  padding: 24px;
+}
+
+.polaroid {
+  border-radius: 8px;
+  transition: box-shadow 0.25s ease;
+}
+
+.polaroid:hover {
+  box-shadow: 0 34px 90px rgba(121, 82, 137, 0.24);
+}
+
+.photo-gradient {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.84), transparent 19%),
+    linear-gradient(135deg, #ffc0da, #d8c8ff 45%, #cdeeff);
+}
+
+.photo-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  filter: blur(1px);
+  transform: rotate(-18deg);
+}
+
+.photo-gradient::after {
+  content: "memory";
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  font-family: Caveat, cursive;
+  font-size: 34px;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 5px 22px rgba(82, 46, 89, 0.32);
+}
+
+.photo-1 {
+  background:
+    radial-gradient(circle at 70% 22%, rgba(255, 255, 255, 0.86), transparent 18%),
+    linear-gradient(145deg, #fff0b8, #ffb8d7 44%, #d9c7ff);
+}
+
+.photo-2 {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), transparent 20%),
+    linear-gradient(145deg, #cdeeff, #ffe9f3 42%, #f7d4ff);
+}
+
+.photo-3 {
+  background:
+    radial-gradient(circle at 58% 36%, rgba(255, 255, 255, 0.86), transparent 22%),
+    linear-gradient(145deg, #e8dcff, #fff7e9 45%, #ffc0da);
+}
+
+@media (max-width: 640px) {
+  .timeline-row {
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .letter {
+    border-radius: 26px;
+  }
+}
